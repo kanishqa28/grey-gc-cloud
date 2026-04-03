@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahatvakansha - Admin Portal</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Link to Main Styles for the Preview Card -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Link to Admin Specific Styles -->
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+    <!-- Admin Top Bar -->
+    <div class="admin-top-bar">
+        <div class="admin-logo">
+            <h1 class="logo-text-small">महत्वाकांक्षा</h1>
+            <span class="badge">PUBLISHER PORTAL</span>
+        </div>
+        <div class="admin-user">
+            <span>Welcome, <strong>Chief Editor</strong></span>
+            <div class="user-avatar"><i class="fa-solid fa-user-tie"></i></div>
+            <a href="index.html" class="btn-view-site">View Site</a>
+        </div>
+    </div>
+
+    <!-- Main Workspace Split layout -->
+    <div class="admin-workspace">
+        
+        <!-- LEFT: Editor Form -->
+        <div class="editor-pane">
+            <form id="newsForm" class="news-form">
+                
+                <!-- Section 1: Basic Info -->
+                <div class="form-section">
+                    <h3><i class="fa-solid fa-pen-nib"></i> Basic Info</h3>
+                    <div class="form-group">
+                        <label for="headline">Headline (Title) <span class="required">*</span></label>
+                        <input type="text" id="headline" placeholder="e.g. HISTORIC LUNAR LANDING: INDIA MAKES HISTORY!" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subheadline">Sub-headline <span class="hint">(optional but powerful for SEO + readability)</span></label>
+                        <input type="text" id="subheadline" placeholder="e.g. HEADLINE - LATEST DEVELOPMENTS FROM ISRO CONTROL CENTRE">
+                    </div>
+                    <div class="form-group">
+                        <label for="summary">Short Description / Summary <span class="hint">(2-3 lines preview)</span></label>
+                        <textarea id="summary" rows="3" placeholder="Brief glimpse of the article..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Section 2: Content Editor -->
+                <div class="form-section">
+                    <h3><i class="fa-solid fa-align-left"></i> Content Editor</h3>
+                    <div class="form-group">
+                        <div class="rich-text-toolbar">
+                            <button type="button"><i class="fa-solid fa-bold"></i></button>
+                            <button type="button"><i class="fa-solid fa-italic"></i></button>
+                            <button type="button"><i class="fa-solid fa-underline"></i></button>
+                            <span class="divider"></span>
+                            <button type="button"><i class="fa-solid fa-list-ul"></i></button>
+                            <button type="button"><i class="fa-solid fa-list-ol"></i></button>
+                            <button type="button"><i class="fa-solid fa-link"></i></button>
+                        </div>
+                        <textarea id="content" rows="10" placeholder="Write your full article here..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Section 3: Media Upload -->
+                <div class="form-section">
+                    <h3><i class="fa-solid fa-image"></i> Media Upload</h3>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label>Featured Image URL</label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-link"></i>
+                                <input type="text" id="featuredImg" placeholder="Paste image URL (or leave blank for placeholder)" value="assets/images/rocket.png">
+                            </div>
+                        </div>
+                        <div class="form-group half">
+                            <label>Image Caption</label>
+                            <input type="text" id="imgCaption" placeholder="e.g. IMAGE: ISRO SUCCESSFUL LANDING CRAFT ON THE MOON">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Video URL <span class="hint">(or YouTube link)</span></label>
+                        <input type="text" id="videoUrl" placeholder="https://youtube.com/...">
+                    </div>
+                    <div class="form-group">
+                        <label>Gallery Upload</label>
+                        <div class="file-drop-area">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <p>Drag & drop multiple images, or <span class="text-primary">browse</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Category & Tags -->
+                <div class="form-section">
+                    <h3><i class="fa-solid fa-tags"></i> Category & Tags</h3>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="category">Category</label>
+                            <select id="category">
+                                <option value="BREAKING NEWS">🔴 Breaking News</option>
+                                <option value="POLITICS">🏛️ Politics</option>
+                                <option value="TECH">💻 Tech</option>
+                                <option value="SPORTS">🏏 Sports</option>
+                                <option value="FOOD">🍲 Food</option>
+                                <option value="WORLD">🌍 World</option>
+                            </select>
+                        </div>
+                        <div class="form-group half">
+                            <label for="tags">Tags <span class="hint">(Comma separated)</span></label>
+                            <input type="text" id="tags" placeholder="Space, ISRO, India, historic">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 5: Highlight Controls (GOLD UI) -->
+                <div class="form-section bg-highlight">
+                    <h3><i class="fa-solid fa-star"></i> Highlight Controls</h3>
+                    <p class="section-desc">Push this article to prime real estate</p>
+                    <div class="checkbox-grid">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="chkBreaking" checked>
+                            <span class="checkmark"></span>
+                            Alert as Breaking News 🚨
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="chkTrending">
+                            <span class="checkmark"></span>
+                            Mark as Trending 🔥
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="chkFeatured" checked>
+                            <span class="checkmark"></span>
+                            Set as Home Featured ⭐
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Section 6: Publish Settings (Date/Location) -->
+                <div class="form-section">
+                    <h3><i class="fa-solid fa-calendar-check"></i> Publish Settings</h3>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label>Publish Date & Time <span class="hint">(Schedule later)</span></label>
+                            <input type="datetime-local" id="publishDate">
+                        </div>
+                        <div class="form-group half">
+                            <label>Location Update <span class="hint">(Crucial for local news)</span></label>
+                            <div class="location-inputs">
+                                <input type="text" id="locCity" placeholder="City (e.g. Lucknow)" class="input-city">
+                                <input type="text" id="locState" placeholder="State/Country" class="input-state">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 7: SEO Section (SUPER IMPORTANT) -->
+                <div class="form-section">
+                    <h3><i class="fa-solid fa-magnifying-glass-chart"></i> SEO Section <span class="badge badge-seo">PRO</span></h3>
+                    <p class="section-desc">Optimize for Google News and Search Engines</p>
+                    <div class="form-group">
+                        <label>Meta Title</label>
+                        <input type="text" id="metaTitle" placeholder="Optimized title under 60 characters...">
+                        <div class="char-count">0 / 60</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Meta Description</label>
+                        <textarea id="metaDesc" rows="2" placeholder="Click-worthy description under 160 characters..."></textarea>
+                        <div class="char-count">0 / 160</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label>Keywords</label>
+                            <input type="text" id="metaKeys" placeholder="india election, space launch...">
+                        </div>
+                        <div class="form-group half">
+                            <label>URL Slug</label>
+                            <div class="input-with-prefix">
+                                <span class="prefix">/news/</span>
+                                <input type="text" id="slug" placeholder="india-makes-history">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 8 & 9: Engagement & Advanced Options -->
+                <div class="form-section">
+                    <h3><i class="fa-solid fa-gear"></i> Engagement & Advanced</h3>
+                    <div class="form-row">
+                        <div class="form-group check-toggles">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="toggleComments" checked>
+                                <span class="slider round"></span>
+                                <span class="toggle-label">Enable Comments</span>
+                            </label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="toggleSharing" checked>
+                                <span class="slider round"></span>
+                                <span class="toggle-label">Allow Social Sharing</span>
+                            </label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="toggleReadTime" checked>
+                                <span class="slider round"></span>
+                                <span class="toggle-label">Show Read Time</span>
+                            </label>
+                        </div>
+                        <div class="form-group half border-left-pl">
+                            <label>Homepage Priority Level</label>
+                            <input type="range" min="1" max="10" value="10" class="slider-range">
+                            <label class="mt-2">Expiry Date <span class="hint">(For temporary alerts)</span></label>
+                            <input type="date" id="expiryDate">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Area -->
+                <div class="admin-actions">
+                    <button type="button" class="btn-secondary">Save as Draft</button>
+                    <button type="submit" class="btn-primary-large"><i class="fa-solid fa-paper-plane"></i> Publish Now</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- RIGHT: Live Preview Panel -->
+        <div class="preview-pane">
+            <div class="preview-header">
+                <h2><i class="fa-solid fa-eye"></i> Live Preview Panel</h2>
+                <div class="device-toggles">
+                    <button class="active"><i class="fa-solid fa-desktop"></i></button>
+                    <button><i class="fa-solid fa-mobile-screen"></i></button>
+                </div>
+            </div>
+            
+            <div class="preview-container">
+                <div class="preview-browser">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-address">mahatvakansha.in<span id="preview-url-slug">/news/india-makes-history</span></div>
+                </div>
+                
+                <div class="preview-content-area" id="previewWrapper">
+                    <!-- Base layout injected from main styling via classnames -->
+                    <section class="center-col" style="width: 100%; border: none; padding: 20px;">
+                        <h2 class="section-title text-maroon" id="prevCategory">BREAKING NEWS</h2>
+                        
+                        <article class="featured-article">
+                            <h1 class="mega-title" id="prevTitle" style="font-size: 2.2rem; transform: none; text-shadow: none;">HISTORIC LUNAR LANDING: INDIA MAKES HISTORY!</h1>
+                            <h2 class="sub-title" id="prevSubTitle">HEADLINE - LATEST DEVELOPMENTS FROM ISRO CONTROL CENTRE</h2>
+                            
+                            <div class="featured-image-container">
+                                <img src="assets/images/rocket.png" alt="Featured Image" class="featured-image" id="prevImage">
+                                <div class="image-caption" id="prevCaption">IMAGE: ISRO SUCCESSFUL LANDING CRAFT ON THE MOON</div>
+                            </div>
+                            
+                            <div class="article-meta-row">
+                                <span id="prevLocation" class="location-tag"><i class="fa-solid fa-location-dot"></i> Lucknow</span>
+                                <span id="prevDate" class="date-tag"><i class="fa-regular fa-clock"></i> Just Now</span>
+                                <span id="prevReadTime" class="read-tag"><i class="fa-solid fa-book-open"></i> 5 min read</span>
+                            </div>
+
+                            <div class="article-snippet" id="prevSnippetContainer">
+                                <span class="live-badge" id="prevBadge" style="display: inline-block;">LIVE</span>
+                                <p class="snippet-text" id="prevSummary">Lorem ipsum dolor sit amet, consectetur in Lucknow... nonsec. unprecedented monsoon Rains hit mumbai:... market Reaches all-time High.</p>
+                            </div>
+
+                            <div class="full-content-preview" id="prevContent">
+                                <!-- Rich HTML content pours here -->
+                                <p>Write your full article here to see it live...</p>
+                            </div>
+                            
+                            <div class="tags-preview" id="prevTagsContainer">
+                                <span class="badge-tag">Space</span>
+                                <span class="badge-tag">ISRO</span>
+                            </div>
+
+                            <div class="action-buttons" style="margin-top: 20px;" id="prevShareContainer">
+                                <button class="btn btn-outline"><i class="fa-solid fa-share-nodes"></i> SHARE ARTICLE</button>
+                                <button class="btn btn-outline" id="prevCommentsBtn"><i class="fa-regular fa-comment"></i> VIEW COMMENTS</button>
+                            </div>
+                        </article>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
